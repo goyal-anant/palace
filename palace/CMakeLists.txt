@@ -225,17 +225,17 @@ endif()
 
 # Find libCEED
 include(PkgConfigHelpers)
-set(GPU_TEST_DEPS)
+set(GPU_LIBRARIES)
 if(MFEM_USE_CUDA)
   if(BUILD_SHARED_LIBS)
-    list(APPEND GPU_TEST_DEPS CUDA::cudart CUDA::cublas CUDA::cuda_driver)
+    list(APPEND GPU_LIBRARIES CUDA::cudart CUDA::cublas CUDA::cuda_driver)
   else()
-    list(APPEND GPU_TEST_DEPS CUDA::cudart_static CUDA::cublas_static CUDA::cuda_driver)
+    list(APPEND GPU_LIBRARIES CUDA::cudart_static CUDA::cublas_static CUDA::cuda_driver)
   endif()
 elseif(MFEM_USE_HIP)
-  list(APPEND GPU_TEST_DEPS hip::host)
+  list(APPEND GPU_LIBRARIES hip::host)
 endif()
-set(LIBCEED_TEST_DEPS ${GPU_TEST_DEPS})
+set(LIBCEED_TEST_DEPS ${GPU_LIBRARIES})
 if(MFEM_USE_OPENMP)
   list(APPEND LIBCEED_TEST_DEPS OpenMP::OpenMP_CXX)
 endif()
@@ -246,7 +246,7 @@ endif()
 
 # Find PETSc and SLEPc
 if(PALACE_WITH_SLEPC)
-  set(PETSC_TEST_DEPS MPI::MPI_CXX ${GPU_TEST_DEPS})
+  set(PETSC_TEST_DEPS MPI::MPI_CXX ${GPU_LIBRARIES})
   if(MFEM_USE_OPENMP)
     list(APPEND PETSC_TEST_DEPS OpenMP::OpenMP_CXX)
   endif()
@@ -351,14 +351,6 @@ if(NOT "${TARGET_SOURCES_DEVICE}" STREQUAL "" AND (MFEM_USE_CUDA OR MFEM_USE_HIP
   )
 endif()
 
-if(MFEM_USE_CUDA)
-  if (BUILD_SHARED_LIBS)
-    target_link_libraries(${LIB_TARGET_NAME} PUBLIC CUDA::cudart CUDA::cublas)
-  else()
-    target_link_libraries(${LIB_TARGET_NAME} PUBLIC CUDA::cudart_static CUDA::cublas_static)
-  endif()
-endif()
-
 # Add JIT source file path definition for libCEED
 set_property(
   SOURCE ${CMAKE_SOURCE_DIR}/main.cpp
@@ -461,10 +453,10 @@ target_link_libraries(${LIB_TARGET_NAME}
          Eigen3::Eigen LAPACK::LAPACK MPI::MPI_CXX
 )
 if(MFEM_USE_CUDA)
-  # libCEED uses the CUDA driver API. FindCUDAToolkit resolves this target to
-  # the toolkit stub at build time without adding the stub directory to RPATH;
-  # the NVIDIA driver provides libcuda.so.1 at runtime.
-  target_link_libraries(${LIB_TARGET_NAME} PUBLIC CUDA::cuda_driver)
+  # Palace uses the CUDA runtime and cuBLAS, and libCEED the CUDA driver API. FindCUDAToolkit
+  # resolves CUDA::cuda_driver to the toolkit stub at build time without adding the stub
+  # directory to RPATH; the NVIDIA driver provides libcuda.so.1 at runtime.
+  target_link_libraries(${LIB_TARGET_NAME} PUBLIC ${GPU_LIBRARIES})
 endif()
 
 # Tell utils/versions.cpp which optional dependencies are linked. Versions of dependencies
