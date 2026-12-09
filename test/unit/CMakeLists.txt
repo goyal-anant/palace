@@ -6,7 +6,7 @@
 #
 
 # Add Catch2
-if(PALACE_BUILD_EXTERNAL_DEPS)
+if(PALACE_FETCH_CATCH2)
   Include(FetchContent)
   FetchContent_Declare(Catch2
     GIT_REPOSITORY https://github.com/catchorg/Catch2.git
@@ -202,7 +202,7 @@ target_compile_definitions(
 message(STATUS "Configured unit-tests target for unit tests using Catch2")
 
 # Install Catch2 libraries
-if(PALACE_BUILD_EXTERNAL_DEPS)
+if(PALACE_FETCH_CATCH2)
   install(
     TARGETS Catch2
     LIBRARY DESTINATION lib

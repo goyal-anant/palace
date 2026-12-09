@@ -289,8 +289,8 @@ source code for these dependencies is downloaded during the build process:
     [ButterflyPACK](https://github.com/liuyangzhuan/ButterflyPACK) and
     [zfp](https://github.com/LLNL/zfp) support
   - [MUMPS](http://mumps.enseeiht.fr/) (optional, when `PALACE_WITH_MUMPS=ON`), with real
-    and complex double precision (an external MUMPS installation must also provide the
-    complex double precision library `zmumps`)
+    and complex double precision (a build of `palace/` with an existing MFEM needs the
+    complex double precision library `zmumps` of MFEM's MUMPS)
   - [SLEPc](https://slepc.upv.es/) (optional, when `PALACE_WITH_SLEPC=ON`), including
     [PETSc](https://petsc.org/release/)
   - [ARPACK-NG](https://github.com/opencollab/arpack-ng) (optional, when

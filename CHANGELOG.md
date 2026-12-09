@@ -301,7 +301,9 @@ See the [developer notes on schema versioning](https://awslabs.github.io/palace/
     MFEM does. It no longer has the `PALACE_WITH_OPENMP`, `PALACE_WITH_CUDA`,
     `PALACE_WITH_HIP`, `PALACE_WITH_SUPERLU`, `PALACE_WITH_STRUMPACK`, `PALACE_WITH_MUMPS`,
     `PALACE_WITH_CUDSS`, `PALACE_WITH_SUNDIALS`, and `PALACE_WITH_GSLIB` options or the
-    `*_DIR` options for these libraries. The superbuild options are unchanged.
+    `*_DIR` options for these libraries. The superbuild keeps its `PALACE_WITH_*` options
+    but no longer has `PALACE_BUILD_EXTERNAL_DEPS`: it always builds the dependencies, and
+    builds with existing dependencies configure `palace/` directly, as Spack does.
     [PR 1113](https://github.com/awslabs/palace/pull/1113).
   - The unit tests read the MFEM example meshes from MFEM's installed `data/` folder
     instead of copies in `test/data/mesh`.
