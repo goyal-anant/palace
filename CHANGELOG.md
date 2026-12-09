@@ -57,6 +57,17 @@ See the [developer notes on schema versioning](https://awslabs.github.io/palace/
     and an optional `"Permittivity"` of the conductor on finite conductivity boundaries,
     which models superconducting films by their surface impedance. SchemaVer 6-7-0
     [PR 1309](https://github.com/awslabs/palace/pull/1309).
+  - Extended the Method of Manufactured Solutions (MMS) verification to the magnetostatic
+    and driven operators on Nédélec spaces, completing the five tests of Garcia-Doñoro et
+    al. (2016): the curl-curl term alone (magnetostatic), and the mass projection, the PEC
+    problem, a natural (PMC) face, and an impedance face with each of its R, L, and C
+    branches (driven). The tests confirm optimal `L2` convergence of the field and its curl
+    on hexahedra and tetrahedra with anisotropic permeability and permittivity, and
+    polynomial exactness. Manufactured sources are derived analytically or, optionally,
+    with Enzyme-AD. The analytic MMS convergence studies, including the electrostatic
+    ones, are now tagged `[Long]` and run in the long-tests workflow; the exactness checks
+    stay in the default unit tests.
+    [PR XXXX](https://github.com/awslabs/palace/pull/XXXX).
 
 #### Interface Changes
 
@@ -245,6 +256,10 @@ See the [developer notes on schema versioning](https://awslabs.github.io/palace/
     picosecond pulses on a Nb microstrip with the Mattis-Bardeen conductivity of the films,
     meshed or as surface impedance boundaries.
     [PR 1309](https://github.com/awslabs/palace/pull/1309).
+  - Added magnetostatic and driven sections, with convergence figures and data, to the
+    numerical verification page, and generalized the MMS data and plot scripts
+    (`docs/generate_mms_data.jl`, `docs/generate_mms_plots.jl`) to every MMS problem.
+    [PR XXXX](https://github.com/awslabs/palace/pull/XXXX).
 
 #### Build system
 
